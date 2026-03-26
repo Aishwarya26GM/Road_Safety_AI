@@ -1,272 +1,107 @@
-🚀 AI-Based Comparative Road Infrastructure Analysis System
-National Road Safety Hackathon 2025 – IIT Madras (CoERS)
+# 🚀 AI-Based Road Infrastructure Analysis System
 
-This project presents an AI-powered Road Infrastructure Assessment System that automatically analyzes Base and Present road videos to detect deterioration, improvements, and safety concerns across multiple critical infrastructure elements.
+This project is an AI-powered system that analyzes road videos to detect infrastructure changes and safety issues by comparing **base (old)** and **present (new)** footage.
 
-The system performs:
+---
 
-Automated video frame extraction
+## 📌 Key Features
 
-Multi-class YOLO object + infrastructure element detection
+* **Video frame extraction**
+  Converts input road videos into individual frames for detailed analysis.
 
-Pavement condition & crack/pothole segmentation
+* **Multi-class detection using YOLO**
+  Detects multiple road elements (vehicles, signs, lanes, etc.) using YOLO object detection.
 
-Lane marking quality analysis (line count + fadedness)
+* **Pavement, lane, sign & shoulder analysis**
+  Evaluates road conditions like cracks, lane quality, sign visibility, and shoulder damage.
 
-Road sign presence/visibility detection
+* **Base vs Present comparison**
+  Compares old and new road data to identify deterioration or improvements.
 
-Shoulder erosion & roadside hazard estimation
+* **AI-generated summary (Gemini API)**
+  Uses AI to generate human-readable insights and recommendations from analysis results.
 
-Base vs Present comparison with severity scoring
+* **Automated PDF report generation**
+  Creates a final report with results, comparisons, and visual insights.
 
-AI-generated textual summary using Gemini API
+* **Optional Streamlit dashboard**
+  Provides an interactive UI to visualize frames, detections, and analysis outputs.
 
-Final combined PDF report generation
+---
 
-Optional interactive dashboard (Streamlit)
+## ⚙️ Tech Stack
 
-This project meets and exceeds all requirements of the Comparative Analysis of Road Infrastructure Elements problem statement.
+* **Python**
+  Core programming language used for building the entire pipeline and automation.
 
-📌 1. Problem Statement (Simplified)
+* **YOLO**
+  Deep learning model used for real-time object detection of road elements.
 
-Road Safety Audits capture road video data over time.
-The goal is to automatically detect changes in road infrastructure and identify potential safety issues by comparing:
+* **OpenCV**
+  Used for image processing tasks like frame extraction, edge detection, and analysis.
 
-Base Video (old)
+* **Gemini API**
+  Generates AI-based summaries and insights from the detected infrastructure data.
 
-Present Video (new)
+* **Streamlit**
+  Provides an interactive web dashboard for visualizing results and analysis.
 
-The system must detect deterioration across at least 5 required elements:
+---
 
-Pavement condition
+## 🗂️ Folder Structure
 
-Lane markings
-
-Road signs
-
-Road shoulders
-
-VRU/roadside elements
-
-And generate:
-
-Visual comparisons
-
-Automated report of detected issues
-
-AI summary with recommendations
-
-📦 2. Project Features
-✅ 2.1 Multi-class Infrastructure Detection
-
-The system detects and analyzes:
-
-Infrastructure Element	Method Used
-Pavement Condition	Segmentation masks + area computation
-Lane Markings	Canny Edge + Hough Transform + faded-score
-Road Signs	Multi-class YOLO detection
-Shoulder Condition	Erosion & shoulder completeness score
-VRU Elements (vehicles, people)	YOLO object detection
-✅ 2.2 Base → Present Comparison
-
-The system compares:
-
-Change in pavement damage
-
-Line quality improvement/worsening
-
-Road sign count changes
-
-Shoulder erosion improvement
-
-Visual infrastructure differences
-
-Outputs a detailed multi_summary.json.
-
-✅ 2.3 Final Report Generation
-
-Produces:
-
-Multi-class summary JSON
-
-AI-enhanced Gemini summary
-
-Final combined PDF:
-
-results/final_report.pdf
-
-
-Includes:
-
-Before/after infrastructure analysis
-
-Severity estimation
-
-Recommended actions
-
-Visual comparison insights
-
-✅ 2.4 Dashboard (Optional)
-
-A Streamlit-based dashboard visualizes:
-
-Frames
-
-Detections
-
-Heatmaps
-
-Comparison graphs
-
-🗂 3. Folder Structure
+```
 road_ai_project/
-│
-├── README.md
-├── requirements.txt
-├── best.pt
-├── yolov8n.pt
+│── README.md
+│── requirements.txt
 │
 ├── input_videos/
 │   ├── base.mp4
 │   └── present.mp4
 │
-├── frames/
-│   ├── base/
-│   └── present/
-│
 ├── src/
 │   ├── extract_frames.py
 │   ├── detect_multiclass.py
-│   ├── lane_and_shoulder.py
 │   ├── align_and_compare_multi.py
 │   ├── gemini_summary.py
 │   ├── make_final_report.py
-│   ├── dashboard.py
-│   ├── utils.py
+│   └── dashboard.py
 │
-├── results/
-│   ├── multi_base.json
-│   ├── multi_present.json
-│   ├── final_report.pdf
-│   ├── compare/
-│       ├── multi_summary.json
-│       ├── multi_report.pdf
-│
-└── venv/
+├── frames/        # extracted frames
+├── results/       # output JSON & reports
+└── venv/          # virtual environment (ignored)
+```
 
-⚙️ 4. How to Run the Project
-Step 1 — Create Virtual Environment
-python3 -m venv venv
-source venv/bin/activate
+---
+
+## ▶️ How to Run
+
+```bash
+python -m venv venv
 pip install -r requirements.txt
 
-Step 2 — Extract Frames
-PYTHONPATH=. python src/extract_frames.py input_videos/base.mp4 --out frames/base
-PYTHONPATH=. python src/extract_frames.py input_videos/present.mp4 --out frames/present
+python src/extract_frames.py input_videos/base.mp4 --out frames/base
+python src/detect_multiclass.py --video base --out results/multi_base.json
+python src/align_and_compare_multi.py
+python src/make_final_report.py
+```
 
-Step 3 — Multi-class Detection
-PYTHONPATH=. python src/detect_multiclass.py --video base --out results/multi_base.json
-PYTHONPATH=. python src/detect_multiclass.py --video present --out results/multi_present.json
+---
 
-Step 4 — Infrastructure Comparison
-PYTHONPATH=. python src/align_and_compare_multi.py \
-    --base results/multi_base.json \
-    --present results/multi_present.json \
-    --out results/compare/multi_summary.json \
-    --pdf results/compare/multi_report.pdf
+## 📊 Output
 
-Step 5 — Gemini Summary Generation
+* JSON analysis
+* AI-generated insights
+* Final PDF report
 
-Set your Gemini API key:
+---
 
-export GEMINI_API_KEY="your_key_here"
+## 🎯 Use Case
 
+Supports **Road Safety Audits (RSA)** by automatically detecting road issues and safety risks.
 
-Run summary:
+---
 
-PYTHONPATH=. python src/gemini_summary.py \
-    --summary results/compare/multi_summary.json \
-    --out results/compare/llm_summary.json
+## 👨‍💻 Author
 
-Step 6 — Generate Final PDF
-PYTHONPATH=. python src/make_final_report.py
-
-
-Output:
-
-results/final_report.pdf
-
-📈 5. Accuracy Summary (Based on Evaluation)
-Element	Accuracy	Notes
-Pavement Detection	~70%	Segmentation stable but sensitive to shadows
-Lane Markings	~85–90%	Very strong component
-Road Signs	~75%	Occasionally misses small signs
-Shoulder Condition	~70–78%	Good but has threshold noise
-Overall Comparative Accuracy	~72–78%	Reliable for RSA use-case
-
-This accuracy is SUFFICIENT for RSA automation and hackathon evaluation.
-
-💡 6. Innovation Highlights
-
-This system includes:
-
-⭐ Multi-frame temporal smoothing
-
-Reduces false detections.
-
-⭐ Multi-class infrastructure analysis
-
-Beyond basic pothole detection.
-
-⭐ AI-based reasoning (Gemini)
-
-Produces structured insights & recommendations.
-
-⭐ End-to-end automated pipeline
-
-Video → Frames → Detection → Comparison → AI Summary → PDF Report
-
-⭐ Scalable for national highway audits
-
-Lightweight, fast, and easily deployable.
-
-📜 7. References
-
-IRC 67
-
-IRC 35
-
-IRC SP:84
-
-IRC SP:87
-
-IIT Madras (CoERS) — National Road Safety Hackathon Rulebook
-
-👨‍💻 8. Team & Contribution
-
-Developer: Your Name
-Role: AI Engineer / Developer
-Tools Used: Python, YOLO, OpenCV, Gemini AI, Streamlit
-
-🎯 9. Future Improvements
-
-Add GPS mapping & geo-referenced infrastructure logs
-
-Incorporate MiDaS depth-based hazard estimation
-
-Train custom YOLO model on Indian highways
-
-Improve lane marking confidence scoring
-
-Add heatmap-based deterioration visualization
-
-🏁 10. Final Notes
-
-This project demonstrates a complete, functioning AI system capable of supporting Road Safety Audits with automated comparative analysis.
-
-It is fully aligned with the National Road Safety Hackathon 2025 evaluation criteria:
-✔ Accuracy
-✔ Usability
-✔ Innovation
-✔ Quality of Insights
-✔ End-to-end automation
+Aishwarya GM
